@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Set up D365 EnvRadar</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="wel">
+<main>
+  <header class="wh">
+    <img src="icons/icon128.png" alt="" width="56" height="56">
+    <div>
+      <h1>Welcome to D365 EnvRadar</h1>
+      <p>Always know which environment you are in. Set it up in under a minute. Pick any one way below.</p>
+    </div>
+  </header>
+
+  <div class="ways">
+    <section class="way">
+      <div class="n">1</div>
+      <h2>Just browse</h2>
+      <p>Open any Dynamics 365 app or maker portal page as usual. A small card appears in the bottom-right corner. Check the name, then click <b>Add environment</b>.</p>
+      <p class="small">Nothing to type. Repeat once for each environment you use.</p>
+    </section>
+
+    <section class="way">
+      <div class="n">2</div>
+      <h2>Paste your links</h2>
+      <p>Paste one or more links: browser bookmarks, a team email, or a list. Each environment is found and named for you.</p>
+      <textarea id="paste" rows="5" placeholder="https://yourorg-dev.crm.dynamics.com/main.aspx?appid=...&#10;https://yourorg-uat.crm.dynamics.com/&#10;https://make.powerapps.com/environments/..."></textarea>
+      <div id="found" class="found-list"></div>
+      <button class="btn primary hidden" id="addAll" type="button">Add these environments</button>
+    </section>
+
+    <section class="way">
+      <div class="n">3</div>
+      <h2>Use your team's file</h2>
+      <p>If a colleague already set it up, ask them for their settings file (Settings &gt; Export) and open it here.</p>
+      <button class="btn primary" id="importBtn" type="button">Open settings file</button>
+      <input type="file" id="importFile" accept=".json,application/json" class="hidden">
+      <p class="small">This replaces anything you have set up so far.</p>
+    </section>
+  </div>
+
+  <section class="done hidden" id="done">
+    <h2 id="doneTitle"></h2>
+    <div id="doneList" class="chips-row"></div>
+    <p>Open any of these environments and you will see the colour, the label and the Dev Tools button. Fine-tune names, colours or the production flag any time in Settings.</p>
+    <div class="row-btns">
+      <a class="btn primary" id="openLauncher" href="launcher.html">Open the launcher</a>
+      <a class="btn" id="openSettings" href="#">Settings</a>
+    </div>
+  </section>
+
+  <p class="msg" id="msg"></p>
+  <p class="small privacy">Your settings stay in this browser profile. Nothing is sent anywhere.</p>
+  <footer class="brand"><img src="icons/icon48.png" alt="" width="18" height="18"><span>Built by <b>Jivesh Batra</b></span></footer>
+</main>
+
+<template id="rowTpl">
+  <div class="fe">
+    <input type="color" data-k="color" title="Colour">
+    <input type="text" data-k="name" maxlength="40" title="Name">
+    <span class="where"></span>
+    <label class="pr"><input type="checkbox" data-k="prod"> Production</label>
+  </div>
+</template>
+
+<script src="lib.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>
