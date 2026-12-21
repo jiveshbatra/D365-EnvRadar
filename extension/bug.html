@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bug report - D365 EnvRadar</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root { --c: #2f6fb5; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px "Segoe UI", system-ui, sans-serif; color: #26323c; background: #f4f6f8; }
+  header { background: var(--c); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 700; }
+  header .sub { opacity: .92; font-size: 13px; }
+  main { max-width: 980px; margin: 0 auto; padding: 18px 24px 60px; }
+  .note { background: #eef5ff; border-left: 4px solid var(--c); padding: 8px 12px; border-radius: 6px; font-size: 13px; color: #34495e; margin-bottom: 16px; }
+  section { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.08); padding: 14px 16px; margin-bottom: 14px; }
+  h2 { font-size: 13px; margin: 0 0 8px; text-transform: uppercase; letter-spacing: .5px; color: #5d6b76; }
+  label { display: block; font-weight: 600; font-size: 13px; margin: 10px 0 4px; }
+  input[type=text], select, textarea { width: 100%; padding: 8px 10px; border: 1px solid #c9d2d9; border-radius: 6px; font: inherit; color: inherit; background: #fff; }
+  textarea { resize: vertical; min-height: 84px; }
+  textarea.mono { font: 12.5px/1.45 Consolas, "Courier New", monospace; min-height: 220px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; }
+  .row > div { flex: 1; min-width: 180px; }
+  .btn { border: 1px solid #c9d2d9; background: #fff; border-radius: 6px; padding: 7px 12px; font: inherit; cursor: pointer; color: #26323c; }
+  .btn:hover { background: #eef2f5; }
+  .btn.primary { background: var(--c); border-color: var(--c); color: #fff; font-weight: 600; }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  #shotBox { margin-top: 10px; border: 2px dashed #c9d2d9; border-radius: 8px; padding: 10px; text-align: center; color: #6b7a86; background: #fafbfc; }
+  #shotBox img { max-width: 100%; max-height: 420px; border: 1px solid #dfe5ea; border-radius: 4px; display: none; }
+  #shotBox.has img { display: inline-block; }
+  #shotBox.has #shotHint { display: none; }
+  .hide { display: none; }
+  .toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #26323c; color: #fff; padding: 8px 14px; border-radius: 6px; display: none; z-index: 5; }
+  .toast.on { display: block; }
+  .small { font-size: 12px; color: #6b7a86; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bug report</h1>
+  <span class="sub" id="sub"></span>
+</header>
+<main>
+  <div class="note">Fill in the steps and results, check the details and the screenshot, then press <b>Copy report</b> and paste it into your DevOps bug. Everything stays on this computer until you paste it yourself. Remove anything private (customer names, personal data, the environment address, record IDs) from the details and the screenshot first.</div>
+
+  <section>
+    <h2>Summary</h2>
+    <label for="title">Title</label>
+    <input type="text" id="title" maxlength="200" autocomplete="off">
+    <div class="row">
+      <div><label for="sev">Severity</label>
+        <select id="sev"><option>1 - Critical</option><option>2 - High</option><option selected>3 - Medium</option><option>4 - Low</option></select></div>
+      <div><label for="pri">Priority</label>
+        <select id="pri"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What happened</h2>
+    <label for="steps">Steps to reproduce</label>
+    <textarea id="steps" placeholder="1. Open ...&#10;2. Click ...&#10;3. ..."></textarea>
+    <div class="row">
+      <div><label for="exp">Expected result</label><textarea id="exp"></textarea></div>
+      <div><label for="act">Actual result</label><textarea id="act"></textarea></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screenshot</h2>
+    <div class="bar">
+      <button class="btn" id="grab" type="button">Capture screen...</button>
+      <button class="btn" id="paste" type="button">Paste from clipboard</button>
+      <button class="btn" id="copyShot" type="button">Copy screenshot</button>
+      <button class="btn" id="saveShot" type="button">Download screenshot</button>
+      <button class="btn" id="clearShot" type="button">Remove</button>
+    </div>
+    <div id="shotBox"><img id="shot" alt="Screenshot of the page"><div id="shotHint">No screenshot yet. Press <b>Capture screen</b> and choose the tab, or take one with Win+Shift+S and press Ctrl+V on this page.</div></div>
+    <div class="small" id="shotNote"></div>
+  </section>
+
+  <section>
+    <h2>Details (filled in for you, you can edit them)</h2>
+    <div class="small" style="margin:0 0 6px">These details include your <b>environment address</b>, the <b>record and form IDs</b> and your <b>security role names</b>. Share the report only with your project team.</div>
+    <label style="display:flex;align-items:center;gap:8px;font-weight:600;margin:0 0 8px;cursor:pointer"><input type="checkbox" id="lean"> Leave out the link, IDs and security roles</label>
+    <textarea id="info" class="mono" spellcheck="false"></textarea>
+  </section>
+
+  <div class="bar">
+    <button class="btn primary" id="copyRich" type="button">Copy report</button>
+    <button class="btn" id="copyText" type="button">Copy as plain text</button>
+    <span class="small">Copy report keeps the layout and the screenshot when you paste into a DevOps rich-text box. If the screenshot does not paste, use Copy screenshot and paste it again.</span>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="lib.js"></script>
+<script src="bug.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D365 EnvRadar</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup panel">
+<div class="head">
+  <h1><img class="logo" src="icons/icon48.png" alt="" width="22" height="22">D365 EnvRadar</h1>
+  <span><a href="#" id="full">Full launcher</a><a href="#" id="settings">Settings</a><a href="https://github.com/jiveshbatra/D365-EnvRadar/issues/new/choose" id="report" target="_blank" rel="noopener noreferrer">Report issue</a></span>
+</div>
+
+<div class="offbar hidden" id="offbar"><span>D365 EnvRadar is turned off on all pages.</span><button class="btn primary" type="button" id="turnOn">Turn on</button></div>
+
+<div class="nopage hidden" id="nopage">Open a Dynamics 365 or Power Apps page. Its tools show here and follow the tab you are looking at.</div>
+
+<section class="switch addcur hidden" id="addCur"></section>
+
+<section class="switch">
+  <input type="text" id="url" style="width:100%;padding:6px 8px;border:1px solid #d5dbe0;border-radius:6px;font-size:12px" aria-label="Paste a link to switch environment" placeholder="Paste a link to switch environment" autocomplete="off" spellcheck="false">
+  <div class="res" id="res">
+    <span class="found" id="found"></span>
+    <label class="opt hidden" id="sameWrap"><input type="checkbox" id="same"> Same record ID</label>
+    <div class="targets" id="targets"></div>
+  </div>
+</section>
+
+<section class="switch devtools hidden" id="tools"></section>
+
+<div id="list"></div>
+
+<footer class="brand"><img src="icons/icon48.png" alt="" width="18" height="18"><span>Built by <b>Jivesh Batra</b></span></footer>
+
+<script src="lib.js"></script>
+<script src="views.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>
